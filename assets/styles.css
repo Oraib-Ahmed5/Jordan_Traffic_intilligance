@@ -1,0 +1,255 @@
+/* Jordan Traffic Intelligence (JTI) - Custom CSS
+   Palette: Rich Slate Grey (#0F172A / #1E293B / #334155),
+            Vibrant Blues (#2563EB / #38BDF8 / #60A5FA),
+            Pure White (#FFFFFF / #F8FAFC),
+            Accent Sunshine Yellow (#FACC15 / #F59E0B).
+   Layout: Balanced Spacing, Glassmorphism, Clean Hierarchy, Bilingual RTL/LTR Support
+*/
+
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Tajawal:wght@400;500;700;800;900&display=swap');
+
+:root {
+  --bg-main: #0F172A;          /* Deep Slate */
+  --bg-sidebar: #1E293B;       /* Sidebar Slate */
+  --bg-card: #1E293B;          /* Card Background */
+  --bg-card-hover: #243248;    /* Card Hover */
+  --border-slate: #334155;     /* Slate Border */
+  --border-highlight: rgba(56, 189, 248, 0.28);
+  --blue-primary: #2563EB;     /* Royal Blue */
+  --blue-vibrant: #38BDF8;     /* Sky Cyan Blue */
+  --blue-soft: #60A5FA;        /* Soft Blue */
+  --yellow-accent: #FACC15;    /* Vibrant Sunshine Yellow */
+  --yellow-warm: #F59E0B;      /* Amber Yellow */
+  --white-pure: #FFFFFF;       /* Pure White */
+  --white-soft: #F8FAFC;       /* Off-White */
+  --grey-text: #94A3B8;        /* Slate Muted Text */
+  --radius-lg: 14px;
+  --radius-md: 10px;
+  --radius-sm: 6px;
+}
+
+/* Global resets & typography */
+html, body, [class*="st-"] {
+  font-family: 'Plus Jakarta Sans', 'Tajawal', -apple-system, BlinkMacSystemFont, sans-serif;
+  color: var(--white-soft);
+  -webkit-font-smoothing: antialiased;
+}
+
+.stApp {
+  background-color: var(--bg-main);
+  background-image: 
+    radial-gradient(circle at 15% 10%, rgba(37, 99, 235, 0.08) 0%, transparent 40%),
+    radial-gradient(circle at 85% 80%, rgba(250, 204, 21, 0.05) 0%, transparent 40%);
+  background-attachment: fixed;
+}
+
+/* App layout container paddings & margins */
+.main .block-container {
+  padding-top: 1.8rem;
+  padding-bottom: 2.5rem;
+  padding-left: 2.2rem;
+  padding-right: 2.2rem;
+  max-width: 1440px;
+}
+
+/* Sidebar Styling */
+section[data-testid="stSidebar"] {
+  background-color: var(--bg-sidebar);
+  border-right: 1px solid var(--border-slate);
+  box-shadow: 4px 0 24px rgba(0, 0, 0, 0.25);
+}
+
+section[data-testid="stSidebar"] .block-container {
+  padding: 1.6rem 1.1rem;
+}
+
+section[data-testid="stSidebar"] hr {
+  margin: 1.2rem 0;
+  border-color: var(--border-slate);
+}
+
+/* Header Banner Card */
+.jti-header-banner {
+  background: linear-gradient(135deg, #1E293B 0%, #152238 60%, #172642 100%);
+  border: 1px solid var(--border-slate);
+  border-left: 5px solid var(--blue-vibrant);
+  border-radius: var(--radius-lg);
+  padding: 1.4rem 1.8rem;
+  margin-bottom: 1.6rem;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.jti-header-banner.rtl {
+  border-left: 1px solid var(--border-slate);
+  border-right: 5px solid var(--blue-vibrant);
+  direction: rtl;
+  text-align: right;
+}
+
+.jti-header-banner h1 {
+  font-size: 1.65rem;
+  font-weight: 800;
+  color: var(--white-pure);
+  margin: 0 0 0.35rem 0;
+  letter-spacing: -0.02em;
+}
+
+.jti-header-banner p {
+  color: var(--grey-text);
+  font-size: 0.92rem;
+  margin: 0;
+  line-height: 1.5;
+}
+
+/* Professional Metric / KPI Card */
+.jti-stat-card {
+  background: linear-gradient(145deg, #1E293B 0%, #1A263C 100%);
+  border: 1px solid var(--border-slate);
+  border-radius: var(--radius-lg);
+  padding: 1.15rem 1.25rem;
+  min-height: 110px;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.2);
+  transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.jti-stat-card.rtl {
+  direction: rtl;
+  text-align: right;
+}
+
+.jti-stat-card:hover {
+  transform: translateY(-3px);
+  border-color: var(--blue-vibrant);
+  box-shadow: 0 8px 28px rgba(56, 189, 248, 0.15);
+}
+
+.jti-stat-card::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 3px;
+  background: linear-gradient(90deg, var(--blue-vibrant), var(--yellow-accent));
+}
+
+.jti-stat-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.jti-stat-title {
+  font-size: 0.78rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--grey-text);
+  font-weight: 700;
+}
+
+.jti-stat-value {
+  font-size: 1.85rem;
+  font-weight: 800;
+  color: var(--white-pure);
+  letter-spacing: -0.03em;
+  line-height: 1.15;
+  margin: 0.3rem 0;
+}
+
+.jti-stat-subtitle {
+  font-size: 0.75rem;
+  color: var(--yellow-accent);
+  font-weight: 600;
+}
+
+/* Badges */
+.jti-badge {
+  display: inline-block;
+  padding: 0.22rem 0.55rem;
+  font-size: 0.7rem;
+  font-weight: 700;
+  border-radius: 9999px;
+  background-color: rgba(56, 189, 248, 0.12);
+  color: var(--blue-vibrant);
+  border: 1px solid rgba(56, 189, 248, 0.3);
+}
+
+.jti-badge-yellow {
+  background-color: rgba(250, 204, 21, 0.12);
+  color: var(--yellow-accent);
+  border: 1px solid rgba(250, 204, 21, 0.35);
+}
+
+.jti-badge-white {
+  background-color: rgba(255, 255, 255, 0.1);
+  color: var(--white-pure);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+}
+
+/* RTL Helpers */
+.rtl-text {
+  direction: rtl;
+  text-align: right;
+}
+
+/* Streamlit Native Component Tuning */
+div[data-testid="stMetricValue"] {
+  color: var(--white-pure) !important;
+  font-weight: 800 !important;
+}
+
+div[data-testid="stMetricLabel"] {
+  color: var(--grey-text) !important;
+  font-weight: 600 !important;
+}
+
+/* Radio buttons & Selectboxes styling */
+div[data-baseweb="select"] > div {
+  background-color: #1E293B !important;
+  border-color: var(--border-slate) !important;
+  color: var(--white-pure) !important;
+  border-radius: var(--radius-md) !important;
+}
+
+/* Buttons */
+.stButton > button {
+  background: linear-gradient(135deg, var(--blue-primary) 0%, #1D4ED8 100%) !important;
+  color: var(--white-pure) !important;
+  font-weight: 700 !important;
+  border: 1px solid rgba(255, 255, 255, 0.15) !important;
+  border-radius: var(--radius-md) !important;
+  padding: 0.5rem 1.2rem !important;
+  box-shadow: 0 4px 14px rgba(37, 99, 235, 0.3) !important;
+  transition: all 0.2s ease !important;
+}
+
+.stButton > button:hover {
+  background: linear-gradient(135deg, #3B82F6 0%, #2563EB 100%) !important;
+  border-color: var(--yellow-accent) !important;
+  color: var(--white-pure) !important;
+  transform: translateY(-1px) !important;
+  box-shadow: 0 6px 20px rgba(56, 189, 248, 0.35) !important;
+}
+
+/* Download buttons */
+.stDownloadButton > button {
+  background: linear-gradient(135deg, #1E293B 0%, #2A3B53 100%) !important;
+  color: var(--yellow-accent) !important;
+  font-weight: 700 !important;
+  border: 1px solid var(--yellow-accent) !important;
+  border-radius: var(--radius-md) !important;
+  padding: 0.5rem 1.2rem !important;
+}
+
+.stDownloadButton > button:hover {
+  background: var(--yellow-accent) !important;
+  color: #0F172A !important;
+}
